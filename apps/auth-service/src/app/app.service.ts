@@ -1,42 +1,164 @@
-import {
-  PrismaService,
-} from '@review-hub/prisma';
-import { OAuthProvidersEnum } from '@review-hub/enums'
+import { OAuthProviderEnum, PrismaService } from '@review-hub/prisma';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as argon2 from 'argon2';
 import { Response } from 'express';
-import {OAUTH_PROVIDERS} from '../assets/oauth.config'
+import { OAUTH_PROVIDERS } from '../assets/oauth.config';
+import { HttpService } from '@nestjs/axios';
 
 @Injectable()
 export class AppService {
   constructor(
     private jwtService: JwtService,
     private prismaService: PrismaService,
+    private readonly httpService: HttpService,
   ) {}
 
-  async oauth(provider: OAuthProvidersEnum, res: Response) {
-    if(provider === OAuthProvidersEnum.LOCAL) throw new Error('Wrong method')
-    const config = OAUTH_PROVIDERS[provider];
+  async oauth(provider: OAuthProviderEnum, res: Response) {
+    console.log('[Auth] Oauth.start: ', provider);
+    try {
+      if (provider === OAuthProviderEnum.LOCAL) throw new Error('Wrong method');
+      const config = OAUTH_PROVIDERS[provider];
 
-    const url = new URL(config.authorizationUrl);
+      const url = new URL(config.authorizationUrl);
 
-    url.searchParams.set('client_id', '');
-    url.searchParams.set('redirect_uri', `http://myapp.local/auth/callback/${provider}`);
-    url.searchParams.set('response_type', 'code');
-    url.searchParams.set('scope', config.scopes.join(' '));
-    url.searchParams.set('state', state);
-
-    return res.redirect(url.toString());
+      url.searchParams.set('client_id', config.clientId!);
+      url.searchParams.set('redirect_uri', config.callbackUrl);
+      url.searchParams.set('response_type', 'code');
+      url.searchParams.set('scope', config.scopes.join(' '));
+      //url.searchParams.set('state', state);
+      console.log('[Auth] Oauth.end: ', url);
+      return res.redirect(url.toString());
+    } catch (err) {
+      console.log('Err: ', err);
+      throw new Error();
+    }
   }
 
-  async login(login: string, password: string): Promise<any> {
+  async callback(provider: OAuthProviderEnum, code: string, res: Response, state: string) {
+    if (provider === OAuthProviderEnum.LOCAL) throw new Error('Wrong method');
+    const config = OAUTH_PROVIDERS[provider];
+    const payload = {
+      client_id: config.clientId!,
+      client_secret: config.clientSecret!,
+      code,
+      redirect_uri: config.callbackUrl,
+      ...(provider === OAuthProviderEnum.GOOGLE && {
+        grant_type: 'authorization_code',
+      }),
+    };
+
+    const responce = await this.httpService.axiosRef.post(
+      config.tokenUrl,
+      provider === OAuthProviderEnum.GOOGLE
+        ? new URLSearchParams(payload)
+        : payload,
+      {
+        headers: {
+          Accept: 'application/json',
+          'Content-Type':
+            provider === OAuthProviderEnum.GOOGLE
+              ? 'application/x-www-form-urlencoded'
+              : 'application/json',
+        },
+      },
+    );
+
+    const tokens = responce.data;
+
+    console.log(tokens.access_token);
+
+    const userRes = await this.httpService.axiosRef.get(config.userInfoUrl, {
+      headers: {
+        Accept: 'application/json',
+        Authorization: `Bearer ${tokens.access_token}`,
+      },
+    });
+
+    const user = userRes.data;
+
+    const oauthUser =
+      provider === OAuthProviderEnum.GOOGLE
+        ? {
+            providerAccountId: String(user.sub),
+            email: user.email ?? null,
+            name: user.name ?? null,
+            avatarUrl: user.picture ?? null,
+          }
+        : {
+            providerAccountId: String(user.id),
+            email: user.email ?? null,
+            name: user.name ?? null,
+            avatarUrl: user.avatar_url ?? null,
+          };
+
+    const oauthProvider = await this.prismaService.oAuthProvider.findUnique({
+      where: {
+        provider,
+        providerAccountId: oauthUser.providerAccountId,
+      },
+      include: {
+        user: true,
+      },
+    });
+
+    let dbUser;
+
+    if (oauthProvider) {
+      dbUser = oauthProvider.user;
+    } else {
+      dbUser = await this.prismaService.user.create({
+        data: {
+          email: oauthUser.email,
+          password: null,
+          oAuthProviders: {
+            create: {
+              provider,
+              providerAccountId: oauthUser.providerAccountId,
+            },
+          },
+        },
+        include: {
+          oAuthProviders: true,
+        },
+      });
+    }
+
+    const token = await this.jwtService.signAsync(
+      {
+        id: dbUser.id,
+        login: dbUser.email,
+      },
+      {
+        expiresIn: '14d',
+      },
+    );
+
+    res.cookie('access_token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 14 * 24 * 60 * 60 * 1000,
+    });
+
+    return res.redirect('http://localhost:3000/acount');
+  }
+
+  async login(
+    login: string,
+    provider: OAuthProviderEnum,
+    res: Response,
+    password?: string,
+  ): Promise<any> {
     try {
       console.log('[Auth] Login.start: ', login, password);
-      const user = await this.prismaService.user.findUniqueOrThrow({
+      const user = await this.prismaService.user.findUnique({
         where: { email: login },
       });
-      if (!user.password) {
+      if (!user && provider !== OAuthProviderEnum.LOCAL) {
+        return await this.oauth(provider, res);
+      }
+      if (!user || !user.password || !password) {
         throw new UnauthorizedException('Use OAuth login');
       }
 
@@ -60,32 +182,23 @@ export class AppService {
     }
   }
 
-  async register(
-    login: string,
-    provider: OAuthProvidersEnum,
-    password?: string,
-  ): Promise<any> {
+  async register(login: string, password?: string): Promise<any> {
     try {
       console.log('[Auth] Register.start: ', login, password);
-
       const user = await this.prismaService.user.findFirst({
         where: { email: login },
       });
       if (user) throw new Error('User Exist');
+
       const hash = password ? await argon2.hash(password) : null;
       const newUser = await this.prismaService.user.create({
         data: {
           email: login,
-          password: password !== undefined ? hash : null,
-          oAuthProviders: {
-            create: {
-              provider
-            }
-          }
+          password: hash,
         },
         include: {
-          oAuthProviders: true
-        }
+          oAuthProviders: true,
+        },
       });
       console.log('[Auth] Register.end: ', newUser);
       return 'Success';

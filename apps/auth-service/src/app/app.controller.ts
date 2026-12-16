@@ -1,20 +1,22 @@
-import { Body, Controller, Get, Post, Param, Req } from '@nestjs/common';
+import { Body, Controller, Get, Post, Param, Req, Query, Res } from '@nestjs/common';
 import { AppService } from './app.service';
 import { ApiOkResponse } from '@nestjs/swagger';
 import { AuthEntity } from '@review-hub/entity';
 import { LoginDto } from '@review-hub/dto';
+import { OAuthProviderEnum } from '@review-hub/prisma';
+import type { Response } from 'express';
 
 @Controller()
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
-  @Post('/login')
+  @Post('/login/:provider')
   @ApiOkResponse({ type: AuthEntity })
-  async login(@Body() { email, password }: LoginDto) {
-    return await this.appService.login(email, password);
+  async login(@Body() { email, password }: LoginDto, @Param('provider') provider: OAuthProviderEnum, @Res() res: Response) {
+    return await this.appService.login(email, provider, res, password);
   }
 
-  @Post('/register')
+  @Post('/register/')
   async register(@Body() { email, password }: LoginDto) {
     return await this.appService.register(email, password);
   }
@@ -27,6 +29,21 @@ export class AppController {
   @Get('/user/post')
   async getPost(@Param('id') id: number) {
     return await this.appService.getPost(id);
+  }
+
+  @Get('/oauth/:provider')
+  async oAuth(@Res() res: Response, @Param('provider') provider: OAuthProviderEnum) {
+    return await this.appService.oauth(provider, res)
+  }
+
+  @Get(`/callback/:provider`)
+  async callBack(
+    @Query('code') code: string,
+    @Query('state') state: string,
+    @Param('provider') provider: OAuthProviderEnum,
+    @Res() res: Response
+  ) {
+    return await this.appService.callback(provider, code, res, state)
   }
 
   @Get('/me')

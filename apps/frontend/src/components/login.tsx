@@ -28,7 +28,7 @@ export default function LoginPage() {
 
     try {
       console.log('Data: ', login, password);
-      const res = await axios.post('http://myapp.local/auth/login', {
+      const res = await axios.post('http://localhost:80/auth/login', {
         login,
         password,
       });
@@ -52,6 +52,8 @@ export default function LoginPage() {
     type: string,
   ) => {
     e.preventDefault();
+    window.location.href = `http://localhost/auth/oauth/${type}`;
+
   };
 
   return (
@@ -101,10 +103,10 @@ export default function LoginPage() {
         Don`t have account? <Link href={'signup'}>SignUp</Link>
       </Text>
       <div>
-        <IconButton onClick={(e) => oauthLogin(e, 'google')} className="google">
+        <IconButton onClick={(e) => oauthLogin(e, 'GOOGLE')} className="google">
           <Google />
         </IconButton>
-        <IconButton onClick={(e) => oauthLogin(e, 'git')} className="github">
+        <IconButton onClick={(e) => oauthLogin(e, 'GITHUB')} className="github">
           <Github />
         </IconButton>
       </div>

@@ -1,5 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
+import { IsEmail, IsEnum, IsNotEmpty, IsString, MinLength } from 'class-validator';
+import { OAuthProvidersEnum } from '@review-hub/enums'
+
 export class LoginDto {
   @IsEmail()
   @IsNotEmpty()
@@ -7,8 +9,7 @@ export class LoginDto {
   email!: string;
 
   @IsString()
-  @IsNotEmpty()
   @MinLength(6)
   @ApiProperty()
-  password!: string;
+  password?: string;
 }

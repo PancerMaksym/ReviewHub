@@ -32,6 +32,16 @@ spec:
                 secretKeyRef:
                   name: auth-secret
                   key: JWT_SECRET
+            - name: GOOGLE_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: auth-secret
+                  key: GOOGLE_CLIENT_SECRET
+            - name: GITHUB_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: auth-secret
+                  key: GITHUB_CLIENT_SECRET
             - name: GOOGLE_ID
               valueFrom:
                 secretKeyRef:

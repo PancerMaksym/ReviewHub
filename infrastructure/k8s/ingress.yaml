@@ -4,9 +4,8 @@ metadata:
   name: review-hub-ingress
 spec:
   ingressClassName: traefik
-
   rules:
-    - host: myapp.local
+    - host: localhost
       http:
         paths:
           - path: /
