@@ -37,6 +37,7 @@ export class AppService {
 
   async callback(provider: OAuthProviderEnum, code: string, res: Response, state: string) {
     if (provider === OAuthProviderEnum.LOCAL) throw new Error('Wrong method');
+    console.log('[Auth] Callback.start: ', provider);
     const config = OAUTH_PROVIDERS[provider];
     const payload = {
       client_id: config.clientId!,
@@ -140,6 +141,8 @@ export class AppService {
       sameSite: 'lax',
       maxAge: 14 * 24 * 60 * 60 * 1000,
     });
+
+    console.log('[Auth] Callback.end: ', res);
 
     return res.redirect('http://localhost:3000/acount');
   }

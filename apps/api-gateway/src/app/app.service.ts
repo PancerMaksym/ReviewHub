@@ -1,13 +1,13 @@
 import { HttpService } from '@nestjs/axios';
 import { Injectable } from '@nestjs/common';
 import { AxiosRequestConfig } from 'axios';
-import { Request } from 'express';
+import { Request, Response } from 'express';
 
 @Injectable()
 export class AppService {
   constructor(private readonly httpService: HttpService) {}
 
-  async check(req: Request): Promise<any> {
+  async check(req: Request, res: Response): Promise<any> {
     console.log('[API] main.start');
     const config: AxiosRequestConfig = {
       headers: req.headers,
@@ -20,8 +20,21 @@ export class AppService {
       url,
       data: req.body,
       ...config,
+
+      maxRedirects: 0,
+      validateStatus: () => true,
+
     });
     console.log('[API] main.end');
-    return response.data;
+    if (response.headers.location) {
+      res.setHeader('Location', response.headers.location);
+    }
+
+    if (response.headers['set-cookie']) {
+      res.setHeader('Set-Cookie', response.headers['set-cookie']);
+    }
+
+
+    return res.status(response.status).send(response.data);
   }
 }

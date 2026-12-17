@@ -1,10 +1,24 @@
-import { Body, Controller, Get, Post, Param, Req, Query, Res } from '@nestjs/common';
+import { Body, Controller, Get, Post, Param, Req, Query, Res, Injectable, PipeTransform, BadRequestException } from '@nestjs/common';
 import { AppService } from './app.service';
 import { ApiOkResponse } from '@nestjs/swagger';
 import { AuthEntity } from '@review-hub/entity';
 import { LoginDto } from '@review-hub/dto';
 import { OAuthProviderEnum } from '@review-hub/prisma';
 import type { Response } from 'express';
+
+@Injectable()
+export class UppercasePipe implements PipeTransform {
+  transform(value: string): string {
+    const provider = value.toUpperCase();
+
+    if (!Object.values(OAuthProviderEnum).includes(provider as any)) {
+      throw new BadRequestException('Unknown OAuth provider');
+    }
+
+    return provider;
+  }
+}
+
 
 @Controller()
 export class AppController {
@@ -32,7 +46,7 @@ export class AppController {
   }
 
   @Get('/oauth/:provider')
-  async oAuth(@Res() res: Response, @Param('provider') provider: OAuthProviderEnum) {
+  async oAuth(@Res() res: Response, @Param('provider', new UppercasePipe()) provider: OAuthProviderEnum) {
     return await this.appService.oauth(provider, res)
   }
 
@@ -40,7 +54,7 @@ export class AppController {
   async callBack(
     @Query('code') code: string,
     @Query('state') state: string,
-    @Param('provider') provider: OAuthProviderEnum,
+    @Param('provider', new UppercasePipe()) provider: OAuthProviderEnum,
     @Res() res: Response
   ) {
     return await this.appService.callback(provider, code, res, state)
