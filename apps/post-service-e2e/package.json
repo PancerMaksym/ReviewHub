@@ -1,0 +1,26 @@
+{
+  "name": "@review-hub/post-service-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@review-hub/post-service"
+    ],
+    "targets": {
+      "e2e": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "options": {
+          "jestConfig": "apps/post-service-e2e/jest.config.cts",
+          "passWithNoTests": true
+        },
+        "dependsOn": [
+          "@review-hub/post-service:build",
+          "@review-hub/post-service:serve"
+        ]
+      }
+    }
+  }
+}

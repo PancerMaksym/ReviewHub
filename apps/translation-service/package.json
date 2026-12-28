@@ -1,5 +1,5 @@
 {
-  "name": "@review-hub/review-service",
+  "name": "@review-hub/translation-service",
   "version": "0.0.1",
   "private": true,
   "nx": {
@@ -11,7 +11,7 @@
           "env": {
             "NODE_ENV": "production"
           },
-          "cwd": "apps/review-service"
+          "cwd": "apps/translation-service"
         },
         "configurations": {
           "development": {
@@ -28,8 +28,8 @@
         "cache": true,
         "executor": "@nx/js:prune-lockfile",
         "outputs": [
-          "{workspaceRoot}/apps/review-service/dist/package.json",
-          "{workspaceRoot}/apps/review-service/dist/yarn.lock"
+          "{workspaceRoot}/apps/translation-service/dist/package.json",
+          "{workspaceRoot}/apps/translation-service/dist/yarn.lock"
         ],
         "options": {
           "buildTarget": "build"
@@ -41,7 +41,7 @@
         ],
         "cache": true,
         "outputs": [
-          "{workspaceRoot}/apps/review-service/dist/workspace_modules"
+          "{workspaceRoot}/apps/translation-service/dist/workspace_modules"
         ],
         "executor": "@nx/js:copy-workspace-modules",
         "options": {
@@ -63,15 +63,15 @@
           "build"
         ],
         "options": {
-          "buildTarget": "@review-hub/review-service:build",
+          "buildTarget": "@review-hub/translation-service:build",
           "runBuildTargetDependencies": false
         },
         "configurations": {
           "development": {
-            "buildTarget": "@review-hub/review-service:build:development"
+            "buildTarget": "@review-hub/translation-service:build:development"
           },
           "production": {
-            "buildTarget": "@review-hub/review-service:build:production"
+            "buildTarget": "@review-hub/translation-service:build:production"
           }
         }
       }

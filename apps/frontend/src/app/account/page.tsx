@@ -1,20 +1,14 @@
-import { Metadata, ResolvingMetadata } from 'next';
+import { Metadata } from 'next';
 import { Suspense } from 'react';
+import { redirect } from 'next/navigation';
 import ProfilePage from '../../components/profile';
-import { notFound } from 'next/navigation';
-
-type Props = {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-};
+import { getCurrentUser } from '@/lib/auth/get-current-user';
 
 export async function generateMetadata(
-  { params, searchParams }: Props,
-  parent: ResolvingMetadata,
 ): Promise<Metadata> {
-  const { id } = await params;
-  const user = await fetch(`https://.../${id}`).then((res) => res.json());
-  if (!user) notFound();
+  const user = await getCurrentUser();
+
+  if (!user) redirect('/login');
 
   return {
     title: user.name,

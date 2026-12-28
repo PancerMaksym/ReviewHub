@@ -1,10 +1,10 @@
 {
-  "name": "@review-hub/review-service-e2e",
+  "name": "@review-hub/recommendation-service-e2e",
   "version": "0.0.1",
   "private": true,
   "nx": {
     "implicitDependencies": [
-      "@review-hub/review-service"
+      "@review-hub/recommendation-service"
     ],
     "targets": {
       "e2e": {
@@ -13,12 +13,12 @@
           "{projectRoot}/test-output/jest/coverage"
         ],
         "options": {
-          "jestConfig": "apps/review-service-e2e/jest.config.cts",
+          "jestConfig": "apps/recommendation-service-e2e/jest.config.cts",
           "passWithNoTests": true
         },
         "dependsOn": [
-          "@review-hub/review-service:build",
-          "@review-hub/review-service:serve"
+          "@review-hub/recommendation-service:build",
+          "@review-hub/recommendation-service:serve"
         ]
       }
     }

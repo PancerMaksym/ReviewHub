@@ -6423,6 +6423,26 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@review-hub/post-service-e2e@workspace:post-service-e2e":
+  version: 0.0.0-use.local
+  resolution: "@review-hub/post-service-e2e@workspace:post-service-e2e"
+  languageName: unknown
+  linkType: soft
+
+"@review-hub/post-service@workspace:post-service":
+  version: 0.0.0-use.local
+  resolution: "@review-hub/post-service@workspace:post-service"
+  dependencies:
+    "@nestjs/common": "npm:^11.0.0"
+    "@nestjs/core": "npm:^11.0.0"
+    "@nestjs/platform-express": "npm:^11.0.0"
+    "@nestjs/testing": "npm:^11.0.0"
+    reflect-metadata: "npm:^0.2.0"
+    rxjs: "npm:^7.8.0"
+    tslib: "npm:^2.3.0"
+  languageName: unknown
+  linkType: soft
+
 "@review-hub/prisma@workspace:libs/prisma":
   version: 0.0.0-use.local
   resolution: "@review-hub/prisma@workspace:libs/prisma"

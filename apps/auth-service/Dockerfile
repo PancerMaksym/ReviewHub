@@ -13,10 +13,7 @@ RUN mkdir -p apps/auth-service
 
 COPY package.json yarn.lock .yarnrc.yml nx.json tsconfig.base.json tsconfig.json ./
 
-COPY apps/auth-service/package.json \
-     apps/auth-service/tsconfig.json \
-     apps/auth-service/tsconfig.app.json \
-     ./apps/auth-service
+COPY apps/auth-service/package.json apps/auth-service/tsconfig.json apps/auth-service/tsconfig.app.json apps/auth-service
 
 COPY .yarn ./.yarn
 COPY libs ./libs
@@ -27,7 +24,6 @@ RUN yarn install
 RUN yarn nx sync
 
 RUN yarn nx build @review-hub/auth-service
-
 
 FROM node:22-slim
 

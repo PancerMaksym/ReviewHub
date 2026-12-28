@@ -2,9 +2,9 @@ import { OAuthProviderEnum, PrismaService } from '@review-hub/prisma';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as argon2 from 'argon2';
-import { Response } from 'express';
 import { OAUTH_PROVIDERS } from '../assets/oauth.config';
 import { HttpService } from '@nestjs/axios';
+import { Request, Response } from 'express';
 
 @Injectable()
 export class AppService {
@@ -144,7 +144,7 @@ export class AppService {
 
     console.log('[Auth] Callback.end: ', res);
 
-    return res.redirect('http://localhost:3000/acount');
+    return res.redirect('http://localhost:3000/account');
   }
 
   async login(
@@ -242,12 +242,17 @@ export class AppService {
   async getMe(req: Request): Promise<any> {
     try {
       console.log('[Auth] GetMe.start: ', req);
-      const authHeader = req.headers.get('authorization');
+      const authHeader = req.headers['authorization'];
       if (!authHeader) throw new Error('Header Error');
       const token = authHeader.replace('Bearer ', '');
       const data = await this.jwtService.verify(token);
       const user = await this.prismaService.user.findFirstOrThrow({
         where: { id: data.id },
+        include: {
+          posts: true,
+          followers: true,
+          following: true
+        }
       });
       console.log('[Auth] GetMe.end: ', user);
       return user;

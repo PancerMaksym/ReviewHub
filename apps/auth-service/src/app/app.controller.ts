@@ -4,7 +4,7 @@ import { ApiOkResponse } from '@nestjs/swagger';
 import { AuthEntity } from '@review-hub/entity';
 import { LoginDto } from '@review-hub/dto';
 import { OAuthProviderEnum } from '@review-hub/prisma';
-import type { Response } from 'express';
+import type { Response, Request } from 'express';
 
 @Injectable()
 export class UppercasePipe implements PipeTransform {

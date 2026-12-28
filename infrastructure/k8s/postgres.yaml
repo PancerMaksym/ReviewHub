@@ -15,12 +15,11 @@ spec:
     spec:
       containers:
         - name: postgres
-          image: postgres:10.4
+          image: postgres:19.0
+          envFrom:
+            - secretRef:
+                name: postgres-secret
           env:
-            - name: DB_HOST
-              value: postgres
-            - name: DB_PORT
-              value: '5432'
             - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
@@ -35,9 +34,6 @@ spec:
               value: reviewHub
           ports:
             - containerPort: 5432
-          envFrom:
-            - secretRef:
-                name: postgres-secret
           volumeMounts:
             - mountPath: /var/lib/postgresql/data
               name: postgres-vol

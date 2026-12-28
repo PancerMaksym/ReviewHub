@@ -35,6 +35,30 @@
     },
     {
       "path": "./libs/enums"
+    },
+    {
+      "path": "./post-service-e2e"
+    },
+    {
+      "path": "./post-service"
+    },
+    {
+      "path": "./apps/post-service-e2e"
+    },
+    {
+      "path": "./apps/post-service"
+    },
+    {
+      "path": "./apps/translation-service-e2e"
+    },
+    {
+      "path": "./apps/translation-service"
+    },
+    {
+      "path": "./apps/recommendation-service-e2e"
+    },
+    {
+      "path": "./apps/recommendation-service"
     }
   ]
 }
