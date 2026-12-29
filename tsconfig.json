@@ -7,16 +7,10 @@
       "path": "./apps/frontend"
     },
     {
-      "path": "./apps/review-service-e2e"
-    },
-    {
       "path": "./apps/auth-service-e2e"
     },
     {
       "path": "./apps/api-gateway-e2e"
-    },
-    {
-      "path": "./apps/review-service"
     },
     {
       "path": "./apps/auth-service"
@@ -35,12 +29,6 @@
     },
     {
       "path": "./libs/enums"
-    },
-    {
-      "path": "./post-service-e2e"
-    },
-    {
-      "path": "./post-service"
     },
     {
       "path": "./apps/post-service-e2e"

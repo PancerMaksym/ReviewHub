@@ -12,5 +12,10 @@
     "target": "es2021"
   },
   "include": ["src/**/*.ts", "../auth-service/src/assets/oauth.config.ts"],
-  "exclude": []
+  "exclude": [],
+  "references": [
+    {
+      "path": "../../libs/entity/tsconfig.lib.json"
+    }
+  ]
 }

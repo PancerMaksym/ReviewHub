@@ -33,11 +33,6 @@ export type Post = Prisma.PostModel
  */
 export type Media = Prisma.MediaModel
 /**
- * Model Author
- * 
- */
-export type Author = Prisma.AuthorModel
-/**
  * Model Comment
  * 
  */

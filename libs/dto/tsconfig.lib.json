@@ -20,6 +20,9 @@
   "include": ["src/**/*.ts"],
   "references": [
     {
+      "path": "../prisma/tsconfig.lib.json"
+    },
+    {
       "path": "../enums/tsconfig.lib.json"
     }
   ]

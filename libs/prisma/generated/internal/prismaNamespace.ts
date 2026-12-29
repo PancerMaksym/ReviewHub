@@ -400,7 +400,6 @@ export const ModelName = {
   User: 'User',
   Post: 'Post',
   Media: 'Media',
-  Author: 'Author',
   Comment: 'Comment',
   Like: 'Like',
   Follow: 'Follow',
@@ -423,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "post" | "media" | "author" | "comment" | "like" | "follow" | "postTranslation" | "mediaTranslation" | "commentTranslation" | "oAuthProvider"
+    modelProps: "user" | "post" | "media" | "comment" | "like" | "follow" | "postTranslation" | "mediaTranslation" | "commentTranslation" | "oAuthProvider"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -646,80 +645,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.MediaCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.MediaCountAggregateOutputType> | number
-        }
-      }
-    }
-    Author: {
-      payload: Prisma.$AuthorPayload<ExtArgs>
-      fields: Prisma.AuthorFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.AuthorFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthorPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.AuthorFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthorPayload>
-        }
-        findFirst: {
-          args: Prisma.AuthorFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthorPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.AuthorFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthorPayload>
-        }
-        findMany: {
-          args: Prisma.AuthorFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthorPayload>[]
-        }
-        create: {
-          args: Prisma.AuthorCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthorPayload>
-        }
-        createMany: {
-          args: Prisma.AuthorCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.AuthorCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthorPayload>[]
-        }
-        delete: {
-          args: Prisma.AuthorDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthorPayload>
-        }
-        update: {
-          args: Prisma.AuthorUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthorPayload>
-        }
-        deleteMany: {
-          args: Prisma.AuthorDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.AuthorUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.AuthorUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthorPayload>[]
-        }
-        upsert: {
-          args: Prisma.AuthorUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthorPayload>
-        }
-        aggregate: {
-          args: Prisma.AuthorAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateAuthor>
-        }
-        groupBy: {
-          args: Prisma.AuthorGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AuthorGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.AuthorCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AuthorCountAggregateOutputType> | number
         }
       }
     }
@@ -1308,24 +1233,11 @@ export type PostScalarFieldEnum = (typeof PostScalarFieldEnum)[keyof typeof Post
 
 export const MediaScalarFieldEnum = {
   id: 'id',
-  title: 'title',
   type: 'type',
-  releaseYear: 'releaseYear',
-  authorId: 'authorId',
-  genres: 'genres',
-  image: 'image'
+  externalId: 'externalId'
 } as const
 
 export type MediaScalarFieldEnum = (typeof MediaScalarFieldEnum)[keyof typeof MediaScalarFieldEnum]
-
-
-export const AuthorScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  image: 'image'
-} as const
-
-export type AuthorScalarFieldEnum = (typeof AuthorScalarFieldEnum)[keyof typeof AuthorScalarFieldEnum]
 
 
 export const CommentScalarFieldEnum = {
@@ -1676,7 +1588,6 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   post?: Prisma.PostOmit
   media?: Prisma.MediaOmit
-  author?: Prisma.AuthorOmit
   comment?: Prisma.CommentOmit
   like?: Prisma.LikeOmit
   follow?: Prisma.FollowOmit

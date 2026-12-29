@@ -49,22 +49,10 @@ model Post {
 
 model Media {
   id            Int                 @id @default(autoincrement())
-  title         String
   type          MediaType
-  releaseYear   Int?
-  author        Author              @relation(fields: [authorId], references: [id])
-  authorId      Int
-  genres        String[]
-  image         String?
+  externalId    Int
   reviews       Post[]
   translations  MediaTranslation[]
-}
-
-model Author {
-  id          Int                   @id @default(autoincrement())
-  name        String                @unique
-  image       String?
-  media       Media[]
 }
 
 model Comment {

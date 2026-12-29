@@ -28,84 +28,60 @@ export type AggregateMedia = {
 
 export type MediaAvgAggregateOutputType = {
   id: number | null
-  releaseYear: number | null
-  authorId: number | null
+  externalId: number | null
 }
 
 export type MediaSumAggregateOutputType = {
   id: number | null
-  releaseYear: number | null
-  authorId: number | null
+  externalId: number | null
 }
 
 export type MediaMinAggregateOutputType = {
   id: number | null
-  title: string | null
   type: $Enums.MediaType | null
-  releaseYear: number | null
-  authorId: number | null
-  image: string | null
+  externalId: number | null
 }
 
 export type MediaMaxAggregateOutputType = {
   id: number | null
-  title: string | null
   type: $Enums.MediaType | null
-  releaseYear: number | null
-  authorId: number | null
-  image: string | null
+  externalId: number | null
 }
 
 export type MediaCountAggregateOutputType = {
   id: number
-  title: number
   type: number
-  releaseYear: number
-  authorId: number
-  genres: number
-  image: number
+  externalId: number
   _all: number
 }
 
 
 export type MediaAvgAggregateInputType = {
   id?: true
-  releaseYear?: true
-  authorId?: true
+  externalId?: true
 }
 
 export type MediaSumAggregateInputType = {
   id?: true
-  releaseYear?: true
-  authorId?: true
+  externalId?: true
 }
 
 export type MediaMinAggregateInputType = {
   id?: true
-  title?: true
   type?: true
-  releaseYear?: true
-  authorId?: true
-  image?: true
+  externalId?: true
 }
 
 export type MediaMaxAggregateInputType = {
   id?: true
-  title?: true
   type?: true
-  releaseYear?: true
-  authorId?: true
-  image?: true
+  externalId?: true
 }
 
 export type MediaCountAggregateInputType = {
   id?: true
-  title?: true
   type?: true
-  releaseYear?: true
-  authorId?: true
-  genres?: true
-  image?: true
+  externalId?: true
   _all?: true
 }
 
@@ -197,12 +173,8 @@ export type MediaGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type MediaGroupByOutputType = {
   id: number
-  title: string
   type: $Enums.MediaType
-  releaseYear: number | null
-  authorId: number
-  genres: string[]
-  image: string | null
+  externalId: number
   _count: MediaCountAggregateOutputType | null
   _avg: MediaAvgAggregateOutputType | null
   _sum: MediaSumAggregateOutputType | null
@@ -230,26 +202,16 @@ export type MediaWhereInput = {
   OR?: Prisma.MediaWhereInput[]
   NOT?: Prisma.MediaWhereInput | Prisma.MediaWhereInput[]
   id?: Prisma.IntFilter<"Media"> | number
-  title?: Prisma.StringFilter<"Media"> | string
   type?: Prisma.EnumMediaTypeFilter<"Media"> | $Enums.MediaType
-  releaseYear?: Prisma.IntNullableFilter<"Media"> | number | null
-  authorId?: Prisma.IntFilter<"Media"> | number
-  genres?: Prisma.StringNullableListFilter<"Media">
-  image?: Prisma.StringNullableFilter<"Media"> | string | null
-  author?: Prisma.XOR<Prisma.AuthorScalarRelationFilter, Prisma.AuthorWhereInput>
+  externalId?: Prisma.IntFilter<"Media"> | number
   reviews?: Prisma.PostListRelationFilter
   translations?: Prisma.MediaTranslationListRelationFilter
 }
 
 export type MediaOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  title?: Prisma.SortOrder
   type?: Prisma.SortOrder
-  releaseYear?: Prisma.SortOrderInput | Prisma.SortOrder
-  authorId?: Prisma.SortOrder
-  genres?: Prisma.SortOrder
-  image?: Prisma.SortOrderInput | Prisma.SortOrder
-  author?: Prisma.AuthorOrderByWithRelationInput
+  externalId?: Prisma.SortOrder
   reviews?: Prisma.PostOrderByRelationAggregateInput
   translations?: Prisma.MediaTranslationOrderByRelationAggregateInput
 }
@@ -259,25 +221,16 @@ export type MediaWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.MediaWhereInput | Prisma.MediaWhereInput[]
   OR?: Prisma.MediaWhereInput[]
   NOT?: Prisma.MediaWhereInput | Prisma.MediaWhereInput[]
-  title?: Prisma.StringFilter<"Media"> | string
   type?: Prisma.EnumMediaTypeFilter<"Media"> | $Enums.MediaType
-  releaseYear?: Prisma.IntNullableFilter<"Media"> | number | null
-  authorId?: Prisma.IntFilter<"Media"> | number
-  genres?: Prisma.StringNullableListFilter<"Media">
-  image?: Prisma.StringNullableFilter<"Media"> | string | null
-  author?: Prisma.XOR<Prisma.AuthorScalarRelationFilter, Prisma.AuthorWhereInput>
+  externalId?: Prisma.IntFilter<"Media"> | number
   reviews?: Prisma.PostListRelationFilter
   translations?: Prisma.MediaTranslationListRelationFilter
 }, "id">
 
 export type MediaOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  title?: Prisma.SortOrder
   type?: Prisma.SortOrder
-  releaseYear?: Prisma.SortOrderInput | Prisma.SortOrder
-  authorId?: Prisma.SortOrder
-  genres?: Prisma.SortOrder
-  image?: Prisma.SortOrderInput | Prisma.SortOrder
+  externalId?: Prisma.SortOrder
   _count?: Prisma.MediaCountOrderByAggregateInput
   _avg?: Prisma.MediaAvgOrderByAggregateInput
   _max?: Prisma.MediaMaxOrderByAggregateInput
@@ -290,86 +243,55 @@ export type MediaScalarWhereWithAggregatesInput = {
   OR?: Prisma.MediaScalarWhereWithAggregatesInput[]
   NOT?: Prisma.MediaScalarWhereWithAggregatesInput | Prisma.MediaScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Media"> | number
-  title?: Prisma.StringWithAggregatesFilter<"Media"> | string
   type?: Prisma.EnumMediaTypeWithAggregatesFilter<"Media"> | $Enums.MediaType
-  releaseYear?: Prisma.IntNullableWithAggregatesFilter<"Media"> | number | null
-  authorId?: Prisma.IntWithAggregatesFilter<"Media"> | number
-  genres?: Prisma.StringNullableListFilter<"Media">
-  image?: Prisma.StringNullableWithAggregatesFilter<"Media"> | string | null
+  externalId?: Prisma.IntWithAggregatesFilter<"Media"> | number
 }
 
 export type MediaCreateInput = {
-  title: string
   type: $Enums.MediaType
-  releaseYear?: number | null
-  genres?: Prisma.MediaCreategenresInput | string[]
-  image?: string | null
-  author: Prisma.AuthorCreateNestedOneWithoutMediaInput
+  externalId: number
   reviews?: Prisma.PostCreateNestedManyWithoutMediaInput
   translations?: Prisma.MediaTranslationCreateNestedManyWithoutMediaInput
 }
 
 export type MediaUncheckedCreateInput = {
   id?: number
-  title: string
   type: $Enums.MediaType
-  releaseYear?: number | null
-  authorId: number
-  genres?: Prisma.MediaCreategenresInput | string[]
-  image?: string | null
+  externalId: number
   reviews?: Prisma.PostUncheckedCreateNestedManyWithoutMediaInput
   translations?: Prisma.MediaTranslationUncheckedCreateNestedManyWithoutMediaInput
 }
 
 export type MediaUpdateInput = {
-  title?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  releaseYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  genres?: Prisma.MediaUpdategenresInput | string[]
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  author?: Prisma.AuthorUpdateOneRequiredWithoutMediaNestedInput
+  externalId?: Prisma.IntFieldUpdateOperationsInput | number
   reviews?: Prisma.PostUpdateManyWithoutMediaNestedInput
   translations?: Prisma.MediaTranslationUpdateManyWithoutMediaNestedInput
 }
 
 export type MediaUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  title?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  releaseYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  authorId?: Prisma.IntFieldUpdateOperationsInput | number
-  genres?: Prisma.MediaUpdategenresInput | string[]
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalId?: Prisma.IntFieldUpdateOperationsInput | number
   reviews?: Prisma.PostUncheckedUpdateManyWithoutMediaNestedInput
   translations?: Prisma.MediaTranslationUncheckedUpdateManyWithoutMediaNestedInput
 }
 
 export type MediaCreateManyInput = {
   id?: number
-  title: string
   type: $Enums.MediaType
-  releaseYear?: number | null
-  authorId: number
-  genres?: Prisma.MediaCreategenresInput | string[]
-  image?: string | null
+  externalId: number
 }
 
 export type MediaUpdateManyMutationInput = {
-  title?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  releaseYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  genres?: Prisma.MediaUpdategenresInput | string[]
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type MediaUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  title?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  releaseYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  authorId?: Prisma.IntFieldUpdateOperationsInput | number
-  genres?: Prisma.MediaUpdategenresInput | string[]
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type MediaScalarRelationFilter = {
@@ -377,62 +299,32 @@ export type MediaScalarRelationFilter = {
   isNot?: Prisma.MediaWhereInput
 }
 
-export type StringNullableListFilter<$PrismaModel = never> = {
-  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
-  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
-  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
-}
-
 export type MediaCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  title?: Prisma.SortOrder
   type?: Prisma.SortOrder
-  releaseYear?: Prisma.SortOrder
-  authorId?: Prisma.SortOrder
-  genres?: Prisma.SortOrder
-  image?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
 }
 
 export type MediaAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  releaseYear?: Prisma.SortOrder
-  authorId?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
 }
 
 export type MediaMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  title?: Prisma.SortOrder
   type?: Prisma.SortOrder
-  releaseYear?: Prisma.SortOrder
-  authorId?: Prisma.SortOrder
-  image?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
 }
 
 export type MediaMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  title?: Prisma.SortOrder
   type?: Prisma.SortOrder
-  releaseYear?: Prisma.SortOrder
-  authorId?: Prisma.SortOrder
-  image?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
 }
 
 export type MediaSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  releaseYear?: Prisma.SortOrder
-  authorId?: Prisma.SortOrder
-}
-
-export type MediaListRelationFilter = {
-  every?: Prisma.MediaWhereInput
-  some?: Prisma.MediaWhereInput
-  none?: Prisma.MediaWhereInput
-}
-
-export type MediaOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
 }
 
 export type MediaCreateNestedOneWithoutReviewsInput = {
@@ -449,67 +341,8 @@ export type MediaUpdateOneRequiredWithoutReviewsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutReviewsInput, Prisma.MediaUpdateWithoutReviewsInput>, Prisma.MediaUncheckedUpdateWithoutReviewsInput>
 }
 
-export type MediaCreategenresInput = {
-  set: string[]
-}
-
 export type EnumMediaTypeFieldUpdateOperationsInput = {
   set?: $Enums.MediaType
-}
-
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
-export type MediaUpdategenresInput = {
-  set?: string[]
-  push?: string | string[]
-}
-
-export type MediaCreateNestedManyWithoutAuthorInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutAuthorInput, Prisma.MediaUncheckedCreateWithoutAuthorInput> | Prisma.MediaCreateWithoutAuthorInput[] | Prisma.MediaUncheckedCreateWithoutAuthorInput[]
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutAuthorInput | Prisma.MediaCreateOrConnectWithoutAuthorInput[]
-  createMany?: Prisma.MediaCreateManyAuthorInputEnvelope
-  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
-}
-
-export type MediaUncheckedCreateNestedManyWithoutAuthorInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutAuthorInput, Prisma.MediaUncheckedCreateWithoutAuthorInput> | Prisma.MediaCreateWithoutAuthorInput[] | Prisma.MediaUncheckedCreateWithoutAuthorInput[]
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutAuthorInput | Prisma.MediaCreateOrConnectWithoutAuthorInput[]
-  createMany?: Prisma.MediaCreateManyAuthorInputEnvelope
-  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
-}
-
-export type MediaUpdateManyWithoutAuthorNestedInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutAuthorInput, Prisma.MediaUncheckedCreateWithoutAuthorInput> | Prisma.MediaCreateWithoutAuthorInput[] | Prisma.MediaUncheckedCreateWithoutAuthorInput[]
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutAuthorInput | Prisma.MediaCreateOrConnectWithoutAuthorInput[]
-  upsert?: Prisma.MediaUpsertWithWhereUniqueWithoutAuthorInput | Prisma.MediaUpsertWithWhereUniqueWithoutAuthorInput[]
-  createMany?: Prisma.MediaCreateManyAuthorInputEnvelope
-  set?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
-  disconnect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
-  delete?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
-  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
-  update?: Prisma.MediaUpdateWithWhereUniqueWithoutAuthorInput | Prisma.MediaUpdateWithWhereUniqueWithoutAuthorInput[]
-  updateMany?: Prisma.MediaUpdateManyWithWhereWithoutAuthorInput | Prisma.MediaUpdateManyWithWhereWithoutAuthorInput[]
-  deleteMany?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
-}
-
-export type MediaUncheckedUpdateManyWithoutAuthorNestedInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutAuthorInput, Prisma.MediaUncheckedCreateWithoutAuthorInput> | Prisma.MediaCreateWithoutAuthorInput[] | Prisma.MediaUncheckedCreateWithoutAuthorInput[]
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutAuthorInput | Prisma.MediaCreateOrConnectWithoutAuthorInput[]
-  upsert?: Prisma.MediaUpsertWithWhereUniqueWithoutAuthorInput | Prisma.MediaUpsertWithWhereUniqueWithoutAuthorInput[]
-  createMany?: Prisma.MediaCreateManyAuthorInputEnvelope
-  set?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
-  disconnect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
-  delete?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
-  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
-  update?: Prisma.MediaUpdateWithWhereUniqueWithoutAuthorInput | Prisma.MediaUpdateWithWhereUniqueWithoutAuthorInput[]
-  updateMany?: Prisma.MediaUpdateManyWithWhereWithoutAuthorInput | Prisma.MediaUpdateManyWithWhereWithoutAuthorInput[]
-  deleteMany?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
 }
 
 export type MediaCreateNestedOneWithoutTranslationsInput = {
@@ -527,23 +360,15 @@ export type MediaUpdateOneRequiredWithoutTranslationsNestedInput = {
 }
 
 export type MediaCreateWithoutReviewsInput = {
-  title: string
   type: $Enums.MediaType
-  releaseYear?: number | null
-  genres?: Prisma.MediaCreategenresInput | string[]
-  image?: string | null
-  author: Prisma.AuthorCreateNestedOneWithoutMediaInput
+  externalId: number
   translations?: Prisma.MediaTranslationCreateNestedManyWithoutMediaInput
 }
 
 export type MediaUncheckedCreateWithoutReviewsInput = {
   id?: number
-  title: string
   type: $Enums.MediaType
-  releaseYear?: number | null
-  authorId: number
-  genres?: Prisma.MediaCreategenresInput | string[]
-  image?: string | null
+  externalId: number
   translations?: Prisma.MediaTranslationUncheckedCreateNestedManyWithoutMediaInput
 }
 
@@ -564,104 +389,28 @@ export type MediaUpdateToOneWithWhereWithoutReviewsInput = {
 }
 
 export type MediaUpdateWithoutReviewsInput = {
-  title?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  releaseYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  genres?: Prisma.MediaUpdategenresInput | string[]
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  author?: Prisma.AuthorUpdateOneRequiredWithoutMediaNestedInput
+  externalId?: Prisma.IntFieldUpdateOperationsInput | number
   translations?: Prisma.MediaTranslationUpdateManyWithoutMediaNestedInput
 }
 
 export type MediaUncheckedUpdateWithoutReviewsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  title?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  releaseYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  authorId?: Prisma.IntFieldUpdateOperationsInput | number
-  genres?: Prisma.MediaUpdategenresInput | string[]
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalId?: Prisma.IntFieldUpdateOperationsInput | number
   translations?: Prisma.MediaTranslationUncheckedUpdateManyWithoutMediaNestedInput
 }
 
-export type MediaCreateWithoutAuthorInput = {
-  title: string
-  type: $Enums.MediaType
-  releaseYear?: number | null
-  genres?: Prisma.MediaCreategenresInput | string[]
-  image?: string | null
-  reviews?: Prisma.PostCreateNestedManyWithoutMediaInput
-  translations?: Prisma.MediaTranslationCreateNestedManyWithoutMediaInput
-}
-
-export type MediaUncheckedCreateWithoutAuthorInput = {
-  id?: number
-  title: string
-  type: $Enums.MediaType
-  releaseYear?: number | null
-  genres?: Prisma.MediaCreategenresInput | string[]
-  image?: string | null
-  reviews?: Prisma.PostUncheckedCreateNestedManyWithoutMediaInput
-  translations?: Prisma.MediaTranslationUncheckedCreateNestedManyWithoutMediaInput
-}
-
-export type MediaCreateOrConnectWithoutAuthorInput = {
-  where: Prisma.MediaWhereUniqueInput
-  create: Prisma.XOR<Prisma.MediaCreateWithoutAuthorInput, Prisma.MediaUncheckedCreateWithoutAuthorInput>
-}
-
-export type MediaCreateManyAuthorInputEnvelope = {
-  data: Prisma.MediaCreateManyAuthorInput | Prisma.MediaCreateManyAuthorInput[]
-  skipDuplicates?: boolean
-}
-
-export type MediaUpsertWithWhereUniqueWithoutAuthorInput = {
-  where: Prisma.MediaWhereUniqueInput
-  update: Prisma.XOR<Prisma.MediaUpdateWithoutAuthorInput, Prisma.MediaUncheckedUpdateWithoutAuthorInput>
-  create: Prisma.XOR<Prisma.MediaCreateWithoutAuthorInput, Prisma.MediaUncheckedCreateWithoutAuthorInput>
-}
-
-export type MediaUpdateWithWhereUniqueWithoutAuthorInput = {
-  where: Prisma.MediaWhereUniqueInput
-  data: Prisma.XOR<Prisma.MediaUpdateWithoutAuthorInput, Prisma.MediaUncheckedUpdateWithoutAuthorInput>
-}
-
-export type MediaUpdateManyWithWhereWithoutAuthorInput = {
-  where: Prisma.MediaScalarWhereInput
-  data: Prisma.XOR<Prisma.MediaUpdateManyMutationInput, Prisma.MediaUncheckedUpdateManyWithoutAuthorInput>
-}
-
-export type MediaScalarWhereInput = {
-  AND?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
-  OR?: Prisma.MediaScalarWhereInput[]
-  NOT?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
-  id?: Prisma.IntFilter<"Media"> | number
-  title?: Prisma.StringFilter<"Media"> | string
-  type?: Prisma.EnumMediaTypeFilter<"Media"> | $Enums.MediaType
-  releaseYear?: Prisma.IntNullableFilter<"Media"> | number | null
-  authorId?: Prisma.IntFilter<"Media"> | number
-  genres?: Prisma.StringNullableListFilter<"Media">
-  image?: Prisma.StringNullableFilter<"Media"> | string | null
-}
-
 export type MediaCreateWithoutTranslationsInput = {
-  title: string
   type: $Enums.MediaType
-  releaseYear?: number | null
-  genres?: Prisma.MediaCreategenresInput | string[]
-  image?: string | null
-  author: Prisma.AuthorCreateNestedOneWithoutMediaInput
+  externalId: number
   reviews?: Prisma.PostCreateNestedManyWithoutMediaInput
 }
 
 export type MediaUncheckedCreateWithoutTranslationsInput = {
   id?: number
-  title: string
   type: $Enums.MediaType
-  releaseYear?: number | null
-  authorId: number
-  genres?: Prisma.MediaCreategenresInput | string[]
-  image?: string | null
+  externalId: number
   reviews?: Prisma.PostUncheckedCreateNestedManyWithoutMediaInput
 }
 
@@ -682,63 +431,16 @@ export type MediaUpdateToOneWithWhereWithoutTranslationsInput = {
 }
 
 export type MediaUpdateWithoutTranslationsInput = {
-  title?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  releaseYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  genres?: Prisma.MediaUpdategenresInput | string[]
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  author?: Prisma.AuthorUpdateOneRequiredWithoutMediaNestedInput
+  externalId?: Prisma.IntFieldUpdateOperationsInput | number
   reviews?: Prisma.PostUpdateManyWithoutMediaNestedInput
 }
 
 export type MediaUncheckedUpdateWithoutTranslationsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  title?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  releaseYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  authorId?: Prisma.IntFieldUpdateOperationsInput | number
-  genres?: Prisma.MediaUpdategenresInput | string[]
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalId?: Prisma.IntFieldUpdateOperationsInput | number
   reviews?: Prisma.PostUncheckedUpdateManyWithoutMediaNestedInput
-}
-
-export type MediaCreateManyAuthorInput = {
-  id?: number
-  title: string
-  type: $Enums.MediaType
-  releaseYear?: number | null
-  genres?: Prisma.MediaCreategenresInput | string[]
-  image?: string | null
-}
-
-export type MediaUpdateWithoutAuthorInput = {
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  releaseYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  genres?: Prisma.MediaUpdategenresInput | string[]
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  reviews?: Prisma.PostUpdateManyWithoutMediaNestedInput
-  translations?: Prisma.MediaTranslationUpdateManyWithoutMediaNestedInput
-}
-
-export type MediaUncheckedUpdateWithoutAuthorInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  releaseYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  genres?: Prisma.MediaUpdategenresInput | string[]
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  reviews?: Prisma.PostUncheckedUpdateManyWithoutMediaNestedInput
-  translations?: Prisma.MediaTranslationUncheckedUpdateManyWithoutMediaNestedInput
-}
-
-export type MediaUncheckedUpdateManyWithoutAuthorInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  releaseYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  genres?: Prisma.MediaUpdategenresInput | string[]
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -783,13 +485,8 @@ export type MediaCountOutputTypeCountTranslationsArgs<ExtArgs extends runtime.Ty
 
 export type MediaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  title?: boolean
   type?: boolean
-  releaseYear?: boolean
-  authorId?: boolean
-  genres?: boolean
-  image?: boolean
-  author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
+  externalId?: boolean
   reviews?: boolean | Prisma.Media$reviewsArgs<ExtArgs>
   translations?: boolean | Prisma.Media$translationsArgs<ExtArgs>
   _count?: boolean | Prisma.MediaCountOutputTypeDefaultArgs<ExtArgs>
@@ -797,65 +494,41 @@ export type MediaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 
 export type MediaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  title?: boolean
   type?: boolean
-  releaseYear?: boolean
-  authorId?: boolean
-  genres?: boolean
-  image?: boolean
-  author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
+  externalId?: boolean
 }, ExtArgs["result"]["media"]>
 
 export type MediaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  title?: boolean
   type?: boolean
-  releaseYear?: boolean
-  authorId?: boolean
-  genres?: boolean
-  image?: boolean
-  author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
+  externalId?: boolean
 }, ExtArgs["result"]["media"]>
 
 export type MediaSelectScalar = {
   id?: boolean
-  title?: boolean
   type?: boolean
-  releaseYear?: boolean
-  authorId?: boolean
-  genres?: boolean
-  image?: boolean
+  externalId?: boolean
 }
 
-export type MediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "type" | "releaseYear" | "authorId" | "genres" | "image", ExtArgs["result"]["media"]>
+export type MediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "externalId", ExtArgs["result"]["media"]>
 export type MediaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
   reviews?: boolean | Prisma.Media$reviewsArgs<ExtArgs>
   translations?: boolean | Prisma.Media$translationsArgs<ExtArgs>
   _count?: boolean | Prisma.MediaCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type MediaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
-}
-export type MediaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
-}
+export type MediaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type MediaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $MediaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Media"
   objects: {
-    author: Prisma.$AuthorPayload<ExtArgs>
     reviews: Prisma.$PostPayload<ExtArgs>[]
     translations: Prisma.$MediaTranslationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
-    title: string
     type: $Enums.MediaType
-    releaseYear: number | null
-    authorId: number
-    genres: string[]
-    image: string | null
+    externalId: number
   }, ExtArgs["result"]["media"]>
   composites: {}
 }
@@ -1250,7 +923,6 @@ readonly fields: MediaFieldRefs;
  */
 export interface Prisma__MediaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  author<T extends Prisma.AuthorDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthorDefaultArgs<ExtArgs>>): Prisma.Prisma__AuthorClient<runtime.Types.Result.GetResult<Prisma.$AuthorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   reviews<T extends Prisma.Media$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   translations<T extends Prisma.Media$translationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$translationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MediaTranslationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1283,12 +955,8 @@ export interface Prisma__MediaClient<T, Null = never, ExtArgs extends runtime.Ty
  */
 export interface MediaFieldRefs {
   readonly id: Prisma.FieldRef<"Media", 'Int'>
-  readonly title: Prisma.FieldRef<"Media", 'String'>
   readonly type: Prisma.FieldRef<"Media", 'MediaType'>
-  readonly releaseYear: Prisma.FieldRef<"Media", 'Int'>
-  readonly authorId: Prisma.FieldRef<"Media", 'Int'>
-  readonly genres: Prisma.FieldRef<"Media", 'String[]'>
-  readonly image: Prisma.FieldRef<"Media", 'String'>
+  readonly externalId: Prisma.FieldRef<"Media", 'Int'>
 }
     
 
@@ -1543,10 +1211,6 @@ export type MediaCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    */
   data: Prisma.MediaCreateManyInput | Prisma.MediaCreateManyInput[]
   skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.MediaIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1617,10 +1281,6 @@ export type MediaUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many Media to update.
    */
   limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.MediaIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

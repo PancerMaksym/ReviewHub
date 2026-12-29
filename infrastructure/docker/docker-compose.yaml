@@ -17,3 +17,12 @@ services:
     cpus: 0.5
     ports:
       - '3002:3000'
+  post:
+    build:
+      context: ../..
+      dockerfile: apps/post-service/Dockerfile
+    image: pantsyrmaksym/review-hub-post:latest
+    mem_limit: 5g
+    cpus: 0.5
+    ports:
+      - '3003:3000'

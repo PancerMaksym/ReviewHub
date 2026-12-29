@@ -5,6 +5,7 @@ import * as argon2 from 'argon2';
 import { OAUTH_PROVIDERS } from '../assets/oauth.config';
 import { HttpService } from '@nestjs/axios';
 import { Request, Response } from 'express';
+import { AxiosRequestConfig } from 'axios';
 
 @Injectable()
 export class AppService {
@@ -35,7 +36,12 @@ export class AppService {
     }
   }
 
-  async callback(provider: OAuthProviderEnum, code: string, res: Response, state: string) {
+  async callback(
+    provider: OAuthProviderEnum,
+    code: string,
+    res: Response,
+    state: string,
+  ) {
     if (provider === OAuthProviderEnum.LOCAL) throw new Error('Wrong method');
     console.log('[Auth] Callback.start: ', provider);
     const config = OAUTH_PROVIDERS[provider];
@@ -251,8 +257,8 @@ export class AppService {
         include: {
           posts: true,
           followers: true,
-          following: true
-        }
+          following: true,
+        },
       });
       console.log('[Auth] GetMe.end: ', user);
       return user;
@@ -260,5 +266,19 @@ export class AppService {
       console.log('[Auth] GetMe.error: ', err);
       throw new Error();
     }
+  }
+
+  async pPost(body: any, req: Request) {
+    const config: AxiosRequestConfig = {
+      headers: req.headers,
+      params: req.query,
+    };
+
+    return await this.httpService.axiosRef.request({
+      url: 'http://post-service:3000',
+      method: 'POST',
+      data: body,
+      ...config
+    });
   }
 }

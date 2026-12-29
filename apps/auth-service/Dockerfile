@@ -2,17 +2,13 @@ FROM node:22-slim AS builder
 
 WORKDIR /auth
 
-RUN apt-get update && \
-    apt-get install -y python3 make g++ && \
-    rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y python3 make g++ && rm -rf /var/lib/apt/lists/*
 
-RUN corepack enable && \
-    corepack prepare yarn@4.17.0 --activate
+RUN corepack enable && corepack prepare yarn@4.17.0 --activate
 
 RUN mkdir -p apps/auth-service
 
 COPY package.json yarn.lock .yarnrc.yml nx.json tsconfig.base.json tsconfig.json ./
-
 COPY apps/auth-service/package.json apps/auth-service/tsconfig.json apps/auth-service/tsconfig.app.json apps/auth-service
 
 COPY .yarn ./.yarn

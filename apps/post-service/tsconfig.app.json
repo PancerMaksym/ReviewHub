@@ -12,5 +12,16 @@
     "target": "es2021"
   },
   "include": ["src/**/*.ts"],
-  "exclude": []
+  "exclude": [],
+  "references": [
+    {
+      "path": "../../libs/entity/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/prisma/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/dto/tsconfig.lib.json"
+    }
+  ]
 }

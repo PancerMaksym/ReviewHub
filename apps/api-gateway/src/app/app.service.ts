@@ -7,8 +7,8 @@ import { Request, Response } from 'express';
 export class AppService {
   constructor(private readonly httpService: HttpService) {}
 
-  async check(req: Request, res: Response): Promise<any> {
-    console.log('[API] main.start');
+  async getAuth(req: Request, res: Response): Promise<any> {
+    console.log('[API] auth.start');
     const config: AxiosRequestConfig = {
       headers: req.headers,
       params: req.query,
@@ -25,7 +25,7 @@ export class AppService {
       validateStatus: () => true,
 
     });
-    console.log('[API] main.end');
+    console.log('[API] auth.end');
     if (response.headers.location) {
       res.setHeader('Location', response.headers.location);
     }

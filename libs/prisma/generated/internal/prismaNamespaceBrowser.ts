@@ -54,7 +54,6 @@ export const ModelName = {
   User: 'User',
   Post: 'Post',
   Media: 'Media',
-  Author: 'Author',
   Comment: 'Comment',
   Like: 'Like',
   Follow: 'Follow',
@@ -108,24 +107,11 @@ export type PostScalarFieldEnum = (typeof PostScalarFieldEnum)[keyof typeof Post
 
 export const MediaScalarFieldEnum = {
   id: 'id',
-  title: 'title',
   type: 'type',
-  releaseYear: 'releaseYear',
-  authorId: 'authorId',
-  genres: 'genres',
-  image: 'image'
+  externalId: 'externalId'
 } as const
 
 export type MediaScalarFieldEnum = (typeof MediaScalarFieldEnum)[keyof typeof MediaScalarFieldEnum]
-
-
-export const AuthorScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  image: 'image'
-} as const
-
-export type AuthorScalarFieldEnum = (typeof AuthorScalarFieldEnum)[keyof typeof AuthorScalarFieldEnum]
 
 
 export const CommentScalarFieldEnum = {

@@ -1,4 +1,4 @@
-import { Controller, All, Req, Res } from '@nestjs/common';
+import { Controller, All, Req, Res, Get } from '@nestjs/common';
 import { AppService } from './app.service';
 import type { Request, Response } from 'express';
 
@@ -8,6 +8,6 @@ export class AppController {
 
   @All('*')
   async getData(@Req() req: Request, @Res() res: Response) {
-    return this.appService.check(req, res);
+    return this.appService.getAuth(req, res);
   }
 }
